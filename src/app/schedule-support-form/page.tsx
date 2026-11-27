@@ -22,7 +22,6 @@ import FieldLogsModal from '@/src/components/FieldLogsModal';
 import api from "@/src/utils/api";
 import { IconLoader, IconFileText } from "@tabler/icons-react";
 import PdfExtractionModal from "@/src/components/PdfExtractionModal";
-import { useIsAdmin } from "@/src/utils/adminCheck";
 
 const SECTION_NAMES = [
   "ScheduleOfSupports", "FundedSupports", "UnfundedSupports", "AgreementSignatures"
@@ -102,7 +101,6 @@ export default function SupportCarePlanPage() {
   const [isExpandedAll, setIsExpandedAll] = useState(false);
 
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
-  const isAdmin = useIsAdmin();
   const [autofilling, setAutofilling] = useState(false);
 
   const toggleExpandAll = () => {
@@ -787,7 +785,7 @@ export default function SupportCarePlanPage() {
                 <span className="text-xl mr-2">👉</span>
                 <span>Click here to participant signature</span>
               </div>
-              {isAdmin && (<button
+              <button
                 type="button"
                 onClick={() => setIsPdfModalOpen(true)}
                 disabled={autofilling}
@@ -804,7 +802,7 @@ export default function SupportCarePlanPage() {
                     PDF Extraction & AI Autofill
                   </>
                 )}
-              </button>)}
+              </button>
               <button
                 type="button"
                 onClick={toggleExpandAll}
@@ -1114,13 +1112,13 @@ export default function SupportCarePlanPage() {
           <span>Loading...</span>
         </div>
       )}
-      {isAdmin && <PdfExtractionModal
+      <PdfExtractionModal
         isOpen={isPdfModalOpen}
         onClose={() => setIsPdfModalOpen(false)}
         userId={sessionUserId || searchParams.get("userid") || ""}
         clientType={sessionClientType || searchParams.get("client_type") || ""}
         onExtractionComplete={handleAutofill}
-      />}
+      />
     </>
   );
 }
